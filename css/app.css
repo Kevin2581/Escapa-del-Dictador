@@ -1,0 +1,635 @@
+/* 
+==================================================
+    Archivo: app.css
+    Autor: Kevin del Jesus González Maas
+    Descripción: Hoja de estilos principal para el juego "Escapa de Hitler".
+    Fecha: 23 de Octubre 2025
+==================================================
+*/
+
+
+/* --- Evita el "rebote" en toda la página --- */
+/* Esto lo puse para que en iOS no haga scroll raro */
+html, body {
+    overscroll-behavior-y: contain;
+}
+
+body {
+    font-family: Arial, sans-serif; /* Mi fuente principal */
+    display: flex; /* Uso flexbox para centrar las cosas */
+    flex-direction: column; /* Para que ponga el header arriba y el main-content abajo */
+    align-items: center; /* Centrado horizontal */
+    margin: 20px; /* Un poco de aire en los bordes */
+    background-color: #f4f4f4; /* Un gris claro para el fondo de la pág */
+}
+
+/* --- ESTILOS POR DEFECTO (PC) --- */
+/* Así se ve el header en pantalla grande */
+header {
+    width: 1010px; 
+    display: flex;
+    justify-content: space-between; /* El H1 a la izq, el score a la der */
+    align-items: center;
+    margin-bottom: 20px; /* Separación de lo de abajo */
+}
+
+#main-content { 
+    display: flex; /* El layout principal: settings, game, players */
+    gap: 30px; /* Espacio entre los 3 paneles */
+    align-items: flex-start; /* Alineados arriba */
+}
+
+#game-area {
+    width: 500px;
+    height: 500px; /* Un cuadrado perfecto para el juego */
+    position: relative; /* Clave para que mis personajes (position: absolute) se queden adentro */
+    background-color: #f0f0f0; /* Color de fondo por si no hay imagen */
+    border: 2px solid #000;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Una sombrita leve */
+    background-size: cover; /* Para que mis imágenes de fondo cubran todo */
+    background-position: center;
+    background-repeat: no-repeat;
+    touch-action: none; /* Para que el dedo no mueva la pág en el cel */
+    overflow: hidden; /* ¡Importante! Para que los personajes no se salgan */
+}
+
+/* Mi panel de configuración (izquierda) */
+#settings-panel {
+    width: 300px; 
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+    box-sizing: border-box; /* Para que el padding no afecte el ancho */
+    display: flex; 
+    flex-direction: column; /* Opciones una abajo de la otra */
+    position: relative; 
+    z-index: 1;
+}
+
+/* Panel de jugadores (derecha) */
+#players-panel {
+    width: 150px; 
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+    box-sizing: border-box;
+    display: flex; 
+    flex-direction: column; 
+}
+
+h1 {
+    color: #333;
+    margin: 0;
+}
+
+/* El panel de puntuaciones */
+#score-panel {
+    display: flex;
+    gap: 40px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #444;
+    background-color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin: 0; 
+}
+
+/* El numerito del tiempo */
+#score-panel span {
+    color: #3498db;
+    min-width: 40px; 
+    display: inline-block;
+    text-align: right;
+}
+
+/* Estilo base para los personajes (jugador y hitler) */
+.character {
+    width: 50px;
+    height: 50px;
+    position: absolute; /* Clave para moverlos con JS */
+    box-sizing: border-box; 
+    /* Esto es para que la transición de movimiento sea suave */
+    transition: transform 0.05s linear;
+}
+
+#player {
+    border-radius: 50%; /* Lo hago redondo */
+    background-image: url("../assets/images/persona.png"); /* Mi imagen de jugador */
+    background-size: cover;
+    background-position: center;
+    border: 2px solid #3498db; /* Un borde azul */
+}
+
+#hitler {
+    background-image: url("../assets/images/AdolfHitler.jpg"); /* Mi imagen de enemigo */
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%; /* También redondo */
+    overflow: hidden; 
+    border: 2px solid #e74c3c; /* Un borde rojo */
+}
+
+/* Estilos de la leyenda en el panel derecho */
+#players-panel label {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 15px;
+    font-size: 0.95em;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    width: 100%;
+}
+
+.legend-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+    width: 100%;
+}
+
+.legend-key {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9em;
+    color: #444;
+}
+
+/* El iconito de la leyenda */
+.legend-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0; 
+    box-sizing: border-box;
+}
+
+/* Icono de Hitler en la leyenda (igual al personaje) */
+#legend-hitler {
+    background-image: url("../assets/images/AdolfHitler.jpg"); 
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%; 
+    border: 2px solid #e74c3c; 
+}
+
+/* Icono del Jugador en la leyenda (igual al personaje) */
+#legend-player {
+    background-image: url("../assets/images/persona.png");
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%; 
+    border: 2px solid #3498db;
+}
+
+/* Mi copyright */
+.footer-copyright {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    text-align: center;
+    font-size: 0.8em;
+    color: #999;
+}
+
+/* Estilos del panel de configuración */
+#settings-panel h3 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #333;
+    text-align: center;
+    border-bottom: 1px solid #eee; 
+    padding-bottom: 15px;
+}
+
+.setting-item {
+    margin-bottom: 20px; 
+    display: flex;
+    flex-direction: column; /* Etiqueta arriba, control abajo */
+    align-items: flex-start;
+}
+
+/* El item del color es especial para poner el botón 'x' al lado */
+.setting-item.color-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* El botoncito 'x' para limpiar el color */
+.clear-button {
+    background: #ddd;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #555;
+    line-height: 23px;
+    padding: 0;
+    text-align: center;
+}
+.clear-button:hover {
+    background: #ccc;
+}
+
+/* Lo oculto por defecto, el JS lo muestra */
+#clear-color-button {
+    display: none;
+}
+
+.setting-item label {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 8px; 
+    font-size: 0.95em;
+}
+
+.setting-item.color-item label {
+    margin-bottom: 0; /* Quito el margen de abajo en el de color */
+}
+
+/* Estilos para mis sliders (barras de rango) */
+.setting-item input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none; /* Quito el estilo feo por defecto */
+    height: 8px;
+    background: #d3d3d3; /* Color de la barra */
+    outline: none;
+    opacity: 0.7;
+    -webkit-transition: .2s;
+    transition: opacity .2s;
+    border-radius: 5px;
+}
+
+.setting-item input[type="range"]:hover {
+    opacity: 1; /* Más opaco al pasar el mouse */
+}
+
+/* El circulito del slider (para Chrome/Safari) */
+.setting-item input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3498db; /* Azul */
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* El circulito del slider (para Firefox) */
+.setting-item input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3498db;
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Estilo del selector de color */
+.setting-item input[type="color"] {
+    width: 100px; 
+    height: 35px;
+    border: none; 
+    padding: 0;
+    cursor: pointer;
+    background: none; 
+    border-radius: 5px;
+    overflow: hidden; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Le quito bordes raros en Chrome */
+.setting-item input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+.setting-item input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 5px; 
+}
+
+/* Contenedor del botón de Jugar */
+.start-button-container {
+    margin-top: auto; /* Esto empuja el botón hasta abajo del panel */
+    padding-top: 20px;
+    border-top: 1px solid #eee; /* Una línea divisoria */
+}
+
+/* Mi botón principal de ¡Jugar! */
+#start-button {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #fff;
+    background-color: #28a745; /* Verde bonito */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#start-button:hover {
+    background-color: #218838; /* Verde más oscuro al pasar el mouse */
+}
+
+#start-button:active {
+    transform: scale(0.98); /* Efecto de clic */
+}
+
+/* Cuando el botón está deshabilitado */
+#start-button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+/* Estilos de los menús 'select' (música e imagen) */
+.setting-item select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 0.9em;
+    background-color: #fafafa;
+    outline: none; 
+}
+
+.setting-item select:focus {
+    border-color: #3498db; /* Borde azul al hacer foco */
+}
+
+/* Estilo para cuando deshabilito los inputs */
+input:disabled, select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #eee;
+}
+
+/* --- ESTILOS PARA LOS MODALES (Advertencia, Game Over) --- */
+#modal-overlay {
+    position: fixed; /* Pantalla completa */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Fondo oscuro semi-transparente */
+    z-index: 100; /* Por encima de todo */
+    display: none; /* Oculto por defecto */
+}
+
+.modal {
+    position: fixed; /* Centrado */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* El truco para centrar perfecto */
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    z-index: 101; /* Por encima del overlay */
+    text-align: center;
+    min-width: 300px;
+    max-width: 450px;
+    display: none; /* Oculto por defecto */
+}
+
+.modal h2, .modal h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+.modal p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+/* Mensaje de derrota */
+#game-over-message {
+    font-weight: bold;
+    color: #d9534f; /* Rojo */
+    margin-bottom: 25px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.modal-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    transition: opacity 0.2s;
+}
+
+.modal-button:hover {
+    opacity: 0.8;
+}
+
+.modal-button.confirm {
+    background-color: #28a745; /* Verde */
+    color: white;
+}
+
+.modal-button.cancel {
+    background-color: #dc3545; /* Rojo */
+    color: white;
+}
+
+/* Oculto los controles móviles en PC por defecto */
+#mobile-controls {
+    display: none; 
+}
+
+/* * =========================================
+ * --- AQUÍ EMPIEZA EL RESPONSIVE (MEDIA QUERIES) ---
+ * =========================================
+ */
+
+/* Para tablets (pantallas de menos de 1030px) */
+@media (max-width: 1030px) {
+    /* Hago que el header y el main-content ocupen el 95% */
+    header, 
+    #main-content {
+        width: 95%;
+        flex-direction: column; /* Los pongo en columna (uno abajo de otro) */
+        gap: 20px;
+    }
+    header {
+        align-items: center; /* Centro el header */
+    }
+    #score-panel {
+        justify-content: center;
+        width: 100%;
+        gap: 30px;
+    }
+    #main-content {
+        align-items: center; /* Centro los 3 paneles */
+    }
+    
+    /* Hago que los 3 paneles ocupen el 90% del ancho */
+    #settings-panel,
+    #game-area,
+    #players-panel {
+        width: 90%; 
+        max-width: 500px; /* Pero no más de 500px */
+        position: relative; 
+        transform: none;
+        z-index: 1;
+    }
+    /* Hago que el área de juego sea un cuadrado (aspect-ratio 1/1) */
+    #game-area {
+        height: auto;
+        aspect-ratio: 1 / 1; 
+    }
+}
+
+
+/* Para móviles (pantallas de menos de 768px) */
+@media (max-width: 767px) {
+    body {
+        margin: 10px; /* Menos margen en móvil */
+    }
+    header,
+    #main-content {
+        width: 100%;
+    }
+    
+    /* Lógica de vistas en móvil: oculto todo al inicio */
+    header {
+        display: none; /* Lo oculto, lo muestro con JS */
+    }
+    #game-area {
+        display: none; /* Lo oculto, lo muestro con JS */
+    }
+    #players-panel {
+        display: none; /* No cabe, así que lo oculto siempre */
+    }
+
+    /* El panel de settings lo pongo flotante (como un modal) */
+    #settings-panel {
+        display: none; /* Oculto, lo muestro con JS */
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 101; /* Encima del overlay */
+        width: 90%;
+        max-width: 450px;
+    }
+    
+    h1 {
+        font-size: 1.8em;
+        text-align: center;
+    }
+    #score-panel {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+        text-align: center;
+    }
+    #game-area {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+        height: auto;
+        aspect-ratio: 1/1; /* Siempre cuadrado */
+    }
+    #main-content {
+        align-items: normal; 
+    }
+
+    /* Hago los personajes más chicos en móvil */
+    .character {
+        width: 35px;
+        height: 35px;
+    }
+
+    /* Estilos de mis controles móviles (el D-Pad) */
+    #mobile-controls {
+        position: fixed;
+        bottom: 15px; /* Lo pego a la esquina */
+        left: 15px;
+        z-index: 50;
+        width: 150px;  /* Tamaño del control */
+        height: 150px; 
+        
+        display: none; /* El JS lo activa a 'grid' */
+        grid-template-columns: 1fr 1fr 1fr; /* Un grid de 3x3 */
+        grid-template-rows: 1fr 1fr 1fr;
+        gap: 3px; 
+        
+        pointer-events: none; /* El contenedor no se puede clickear */
+    }
+
+    /* Cada botón del control */
+    .control-button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2em; /* Tamaño de la flecha */
+        color: #333;
+        
+        /* Botones redondos y semi-transparentes */
+        background-color: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 50%; 
+        
+        touch-action: manipulation; /* Para que responda rápido al tacto */
+        pointer-events: auto; /* Los botones SÍ se pueden clickear */
+        user-select: none; /* Para que no seleccione la flecha */
+    }
+    
+    /* Posiciono los botones en el grid 3x3 */
+    #move-up {
+        grid-column: 2 / 3; /* Columna 2 */
+        grid-row: 1 / 2;    /* Fila 1 */
+    }
+    #move-left {
+        grid-column: 1 / 2; /* Columna 1 */
+        grid-row: 2 / 3;    /* Fila 2 */
+    }
+    #move-down {
+        grid-column: 2 / 3; /* Columna 2 */
+        grid-row: 3 / 4;    /* Fila 3 */
+    }
+    #move-right {
+        grid-column: 3 / 4; /* Columna 3 */
+        grid-row: 2 / 3;    /* Fila 2 */
+    }
+
+    /* Efecto al presionar el botón en móvil */
+    .control-button:active {
+        background-color: rgba(255, 255, 255, 1);
+        border-color: rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Modales responsivos (más angostos) */
+    .modal {
+        width: 90%;
+        padding: 20px 15px;
+    }
+    /* Botones de modal en columna */
+    .modal-buttons {
+        flex-direction: column; 
+        gap: 10px;
+    }
+    .modal-button {
+        width: 100%;
+    }
+}

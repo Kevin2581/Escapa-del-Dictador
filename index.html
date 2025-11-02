@@ -1,0 +1,168 @@
+<!-- 
+    Archivo: index.html
+    Proyecto: Escapa del dictador 
+    Autor: Kevin del Jesus González Maas
+    Descripción: Juego satírico simple hecho con HTML, CSS y JavaScript.
+    Fecha: 23 de Octubre 2025
+-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Escapa del dictador aleman</title>
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+
+    <!-- Fondo oscuro detrás de los modales -->
+    <div id="modal-overlay"></div>
+
+    <!-- Modal de advertencia -->
+    <div id="warning-modal" class="modal">
+        <h3>Advertencia</h3>
+        <p>
+            Este es un juego de ficción creado únicamente con fines de entretenimiento.
+            La temática y los personajes son completamente satíricos y no representan
+            ninguna ideología ni ofensa. (Lo ponemos porque ya saben, hay gente que se 
+            ofende por todo).
+        </p>
+        <div class="modal-buttons">
+            <button id="cancel-button" class="modal-button cancel">Cancelar</button>
+            <button id="continue-button" class="modal-button confirm">Continuar</button>
+        </div>
+    </div>
+
+    <!-- Modal con la historia -->
+    <div id="legend-modal" class="modal">
+        <h3>La Leyenda</h3>
+        <p>
+            Es 1945 y eres un sovietico intentando sobrevivir durante la Segunda Guerra Mundial.
+            Debes escapar de un maniático llamado Adolf Hitler y durar el mayor tiempo posible
+            antes de que te aniquile.
+        </p>
+        <div class="modal-buttons">
+            <button id="start-legend-button" class="modal-button confirm">¡Jugar!</button>
+        </div>
+    </div>
+
+    <!-- Modal de Game Over -->
+    <div id="game-over-modal" class="modal">
+        <h2>Hitler te atrapo</h2>
+        <p id="game-over-message">y te aniquilo</p>
+        <div class="modal-buttons">
+            <button id="restart-button" class="modal-button confirm">Jugar de nuevo</button>
+        </div>
+    </div>
+
+    <!-- Encabezado principal -->
+    <header>
+        <h1>Escapa del Dictador</h1>
+
+        <div id="score-panel">
+            <div>Tiempo Actual: <span id="current-time">0.0</span></div>
+            <div>Mejor Tiempo: <span id="high-score">0.0</span></div>
+        </div>
+    </header>
+
+    <!-- Contenedor principal -->
+    <div id="main-content">
+
+        <!-- Panel de configuraciones -->
+        <div id="settings-panel">
+            <h3>Configuración</h3>
+
+            <div class="setting-item">
+                <label for="player-speed">Velocidad del Jugador:</label>
+                <input type="range" id="player-speed" min="10" max="100" value="40" step="5">
+            </div>
+
+            <div class="setting-item">
+                <label for="hitler-speed">Velocidad de Hitler:</label>
+                <input type="range" id="hitler-speed" min="0.5" max="10" value="1" step="0.5">
+            </div>
+
+            <div class="setting-item color-item">
+                <label for="bg-color">Color de Fondo:</label>
+                <input type="color" id="bg-color" value="#f0f0f0">
+                <button id="clear-color-button" class="clear-button">&times;</button>
+            </div>
+
+            <div class="setting-item">
+                <label for="music-select">Música de Fondo:</label>
+                <select id="music-select">
+                    <option value="none">Sin música</option>
+                    <option value="song1" selected>Blood and Iron & Ring of Steel</option>
+                    <option value="song2">Downfall</option>
+                    <option value="song3">Rammstein Deutschland</option>
+                    <option value="song4">Black Cats</option>
+                    <option value="song5">Marcha Militar Alemana</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label for="bg-image-select">Imagen de Fondo:</label>
+                <select id="bg-image-select">
+                    <option value="none">Ninguna (Usar color)</option>
+                    <option value="assets/images/Fondo1.jpg" selected>Fondo 1</option>
+                    <option value="assets/images/Fondo2.jpg">Fondo 2</option>
+                    <option value="assets/images/Fondo3.jpg">Fondo 3</option>
+                    <option value="assets/images/Fondo4.jpg">Fondo 4</option>
+                    <option value="assets/images/Fondo5.jpg">Fondo 5</option>
+                </select>
+            </div>
+
+            <div class="start-button-container">
+                <button id="start-button">¡Jugar!</button>
+            </div>
+        </div>
+
+        <!-- Zona del juego -->
+        <div id="game-area">
+            <div id="player" class="character"></div>
+            <div id="hitler" class="character"></div>
+        </div>
+
+        <!-- Controles para móviles -->
+        <div id="mobile-controls">
+            <button id="move-up" class="control-button">▲</button>
+            <button id="move-left" class="control-button">◄</button>
+            <button id="move-down" class="control-button">▼</button>
+            <button id="move-right" class="control-button">►</button>
+        </div>
+
+        <!-- Panel de jugadores -->
+        <div id="players-panel">
+            <label>Jugadores:</label>
+            <div class="legend-items">
+                <div class="legend-key">
+                    <div id="legend-hitler" class="legend-icon"></div>
+                    <span>Hitler (Enemigo)</span>
+                </div>
+                <div class="legend-key">
+                    <div id="legend-player" class="legend-icon"></div>
+                    <span>Tú<br>(sovietico)</span>
+                </div>
+            </div>
+
+            <div class="footer-copyright">
+                <span>&copy; SoreliaGames</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio del juego -->
+    <audio id="song1" src="assets/sounds/Blood and Iron & Ring of Steel.mp3" loop preload="auto"></audio>
+    <audio id="song2" src="assets/sounds/Downfall.mp3" loop preload="auto"></audio>
+    <audio id="song3" src="assets/sounds/Rammstein Deutschland Edit.mp3" loop preload="auto"></audio>
+    <audio id="song4" src="assets/sounds/Black Cats.mp3" loop preload="auto"></audio>
+    <audio id="song5" src="assets/sounds/Marcha militar Alemana 1945.mp3" loop preload="auto"></audio>
+
+    <!-- Script principal -->
+    <script src="js/app.js"></script>
+</body>
+</html>
